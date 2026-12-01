@@ -1,0 +1,143 @@
+---
+// Pagina di atterraggio per la campagna professionisti (liberi professionisti e piccole imprese).
+// Non è nel menu, è esclusa dalla sitemap e ha noindex: i prezzi non devono comparire a chi arriva come azienda.
+// Prezzo concordato con Stefano: a partire da €1.900. Online. Mai numero di sessioni né ore.
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+
+const title = 'Percorsi individuali di vocal coaching online | Stefano Volpe';
+const description = 'Percorsi individuali online con Stefano Volpe, mirati a un obiettivo preciso. Impatto, Leadership e Persuasione, a partire da €1.900.';
+
+const cases = [
+  ['L\'udienza', 'L\'avvocato conosce il fascicolo meglio di chiunque in aula. Quando prende la parola, però, il giudice ha già lo sguardo sulle carte della causa successiva.'],
+  ['Il cliente', 'Il commercialista deve spiegare una scelta che al cliente non piacerà. Sui numeri ha ragione, eppure il cliente lascia lo studio convinto del contrario.'],
+  ['Il reparto', 'La coordinatrice parla al suo reparto a inizio turno. Sono indicazioni importanti, ripetute ogni settimana, e ogni settimana sembrano scivolare via.'],
+  ['La banca', 'Il titolare presenta il suo piano in banca. Il progetto è solido, ma la conversazione si chiude prima che arrivi al punto che conta.'],
+];
+
+const percorsi = [
+  ['Impatto', 'Farti ascoltare dal primo minuto', 'Chi ti ascolta resta con te fino alla fine, senza interromperti e senza cercare altro con lo sguardo.'],
+  ['Leadership', 'Una voce che guida', 'Collaboratori, colleghi e clienti riconoscono la tua autorevolezza prima ancora dei tuoi argomenti.'],
+  ['Persuasione', 'Portare l\'altro dalla tua parte', 'In una trattativa, in udienza o davanti a un cliente difficile, la tua posizione arriva con tutta la forza che merita.'],
+];
+
+const compare = [
+  ['Su cosa si lavora', 'Un obiettivo preciso, scelto da te', 'La voce, la presenza e la comunicazione nel loro insieme'],
+  ['Come', 'Online, ovunque tu sia', 'Definito con Stefano, sulla tua situazione'],
+  ['Investimento', 'A partire da €1.900', 'Su proposta, dopo il colloquio'],
+];
+
+const faqs = [
+  ['Il percorso si svolge online?', 'Sì, interamente. Puoi seguirlo dal tuo studio o da casa, senza spostamenti, negli orari che concordiamo insieme.'],
+  ['Come scelgo il percorso giusto?', 'Ne parliamo nel colloquio conoscitivo. Mi racconti la situazione che vuoi cambiare e ti indico il percorso più adatto. Se l\'obiettivo è più ampio, ti propongo una valutazione individuale.'],
+  ['Che differenza c\'è con i percorsi per le aziende?', 'Quando è un\'azienda ad attivare il percorso, si lavora sulla persona nel suo insieme, con obiettivi concordati con la direzione. Qui il lavoro è mirato su un obiettivo che scegli tu.'],
+  ['Quanto costa?', 'I percorsi individuali partono da €1.900. Il costo definitivo lo conosci prima di iniziare, dopo il colloquio.'],
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+<Base title={title} description={description} schema={schema} heroImage="/img/metodo-decisione.webp" noindex>
+
+  <section class="hero hero-hr bg-paper" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Per professionisti e imprenditori</p>
+        <h1 id="h1" class="h1">Percorsi individuali online, su un obiettivo preciso</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Un lavoro mirato sulla tua voce, costruito attorno alla situazione che vuoi cambiare. Online, con Stefano, a partire da €1.900.</p>
+      </div>
+      <figure class="portrait portrait-scene">
+        <img src="/img/metodo-decisione.webp" alt="Un professionista espone una decisione al suo interlocutore" width="900" height="900" fetchpriority="high" />
+      </figure>
+      <div class="hero-form" id="inizia">
+        <LeadForm id="form-individuali" ruoloDefault="Libero Professionista" perChiDefault="Io, come privato" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="quando">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Quando serve</p>
+        <h2 id="quando" class="h2">Sai cosa dire. Il punto è come arriva.</h2>
+        <p class="muted">Nel lavoro di un professionista ci sono momenti in cui la competenza da sola non basta. È lì che la voce fa la differenza.</p>
+      </div>
+      <ul class="cases">
+        {cases.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-navy" aria-labelledby="percorsi">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
+        <p class="eyebrow">I percorsi</p>
+        <h2 id="percorsi" class="h2">Tre percorsi, un risultato ciascuno.</h2>
+        <p class="lead" style="color:inherit;opacity:.85">A partire da €1.900, online.</p>
+      </div>
+      <ul class="deliverables">
+        {percorsi.map(([n, t, d]) => (
+          <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" /><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+            <div><span class="hr-kick">{n}</span><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="confronto">
+    <div class="wrap stack" style="gap:40px">
+      <div class="stack head">
+        <p class="eyebrow">Mirato o completo</p>
+        <h2 id="confronto" class="h2">Un obiettivo, oppure tutta la tua comunicazione.</h2>
+        <p class="muted">I percorsi individuali lavorano su una cosa sola, e la portano a fondo. Se vuoi una trasformazione completa, il punto di partenza è una valutazione individuale con Stefano.</p>
+      </div>
+      <div class="compare" role="table" aria-label="Confronto tra percorso mirato e trasformazione completa">
+        <div class="compare-row compare-head" role="row">
+          <span role="columnheader"><span class="sr-only">Aspetto</span></span>
+          <span role="columnheader">Trasformazione completa</span>
+          <span role="columnheader">Percorso individuale</span>
+        </div>
+        {compare.map(([a, b, c]) => (
+          <div class="compare-row" role="row">
+            <span role="rowheader">{a}</span><span role="cell" data-label="Trasformazione completa">{c}</span><span role="cell" class="ours" data-label="Percorso individuale">{b}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-paper" aria-labelledby="domande">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 id="domande" class="h2">Prima di scegliere.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary><h3>{q}</h3></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-navy closing" aria-labelledby="chiusura">
+    <div class="wrap">
+      <div class="stack">
+        <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="chiusura" class="h2">Raccontami cosa vuoi cambiare.</h2>
+        <p class="lead">Trenta minuti con me, online. Giorno e ora li scegli tu, direttamente dalla mia agenda.</p>
+      </div>
+      <div class="form-wrap"><LeadForm id="form-individuali-chiusura" ruoloDefault="Libero Professionista" perChiDefault="Io, come privato" /></div>
+    </div>
+  </section>
+
+</Base>

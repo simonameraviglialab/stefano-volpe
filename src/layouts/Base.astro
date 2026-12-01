@@ -17,8 +17,9 @@ interface Props {
   ogImage?: string;
   schema?: object[];
   heroImage?: string;
+  noindex?: boolean;
 }
-const { title, description, ogImage = '/img/og/home.jpg', schema = [], heroImage = '/img/stefano-volpe.webp' } = Astro.props;
+const { title, description, ogImage = '/img/og/home.jpg', schema = [], heroImage = '/img/stefano-volpe.webp', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const og = new URL(ogImage, site.url).href;
 ---
@@ -30,6 +31,7 @@ const og = new URL(ogImage, site.url).href;
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <meta name="theme-color" content="#00014F" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

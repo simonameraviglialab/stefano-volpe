@@ -121,7 +121,7 @@ p { margin: 0; }
 .privati-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .privati-list li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
 .privati-list li span:first-child { font-family: var(--serif); font-size: 19px; color: var(--navy-900); }
-.privati-list li span:last-child { font-weight: 500; }
+.privati-list li span:last-child { font-weight: 500; white-space: nowrap; }
 .link-btn { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 15px; color: var(--ink-muted); text-decoration: underline; cursor: pointer; align-self: center; }
 .privati-later { font-size: 15px; color: var(--ink-muted); }
 .form-note { font-size: 13px; color: var(--ink-muted); }
@@ -275,6 +275,7 @@ p { margin: 0; }
 @media (max-width: 767px) {
   .compare-row [role="cell"]:not(.ours)::before { content: "Corso di gruppo"; }
   .compare-row .ours::before { content: "Percorso con Stefano"; color: var(--gold-700); }
+  .compare-row [role="cell"][data-label]::before { content: attr(data-label); }
 }
 @media (min-width: 768px) {
   .compare-row { grid-template-columns: 1.1fr 1.5fr 1.5fr; gap: 32px; align-items: baseline; padding: 24px 0; }
