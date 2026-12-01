@@ -1,6 +1,9 @@
 ---
 // Form in tre passi: chi sei, la situazione, il giorno.
 // Passo 2 invia a HubSpot (stesso portale del form attuale), passo 3 apre il calendario Cal.com già compilato.
+// Filtro (test dic 2026): chi chiede il percorso da privato, o è libero professionista o dipendente
+// senza farlo a nome dell'azienda, vede prima i percorsi individuali con il prezzo e poi il calendario.
+// Chi scrive a nome di un'azienda va dritto al calendario, come prima.
 import { site } from '../data/site';
 interface Props { id: string; ruoloDefault?: string; perChiDefault?: string; }
 const { id, ruoloDefault, perChiDefault } = Astro.props;
@@ -12,6 +15,7 @@ const ruoli = [
   ['Manager / Team Leader', 'Manager o team leader'],
   ['Risorse Umane / HR', 'Risorse umane'],
   ['Libero Professionista', 'Libero professionista'],
+  ['Collaboratore / Dipendente', 'Collaboratore o dipendente'],
 ];
 // value = opzione della proprietà HubSpot chi_richiede_il_servizio (serve a Stefano per il prezzo)
 const perChi = [
@@ -56,9 +60,25 @@ const perChi = [
   </fieldset>
 
   <fieldset class="step" data-step="3" hidden>
-    <legend>Trenta minuti con Stefano</legend>
-    <div data-cal-slot></div>
-    <a class="link" data-cal-link href={site.cal} target="_blank" rel="noopener">Apri il calendario in una nuova finestra</a>
+    <legend class="sr-only">Il colloquio con Stefano</legend>
+    <div class="privati" data-privati hidden>
+      <p class="step-title">Prima di scegliere il giorno</p>
+      <p>Per chi intraprende il percorso a titolo personale lavoro con tre percorsi individuali, ciascuno di sette sessioni, online o in presenza.</p>
+      <ul class="privati-list">
+        <li><span>Impatto</span><span>€1.800</span></li>
+        <li><span>Leadership</span><span>€2.000</span></li>
+        <li><span>Persuasione</span><span>€2.300</span></li>
+      </ul>
+      <p>Nel colloquio di trenta minuti capiamo insieme quale dei tre ha senso per te, e se questo è il momento giusto per iniziarlo.</p>
+      <button type="button" class="btn" data-show-cal>Scegli giorno e ora <span aria-hidden="true">→</span></button>
+      <button type="button" class="link link-btn" data-later>Preferisco pensarci</button>
+      <p class="privati-later" data-later-msg hidden>Va bene. Trovi tutto anche nella mail che ti arriva tra poco, con il link per prenotare quando vorrai.</p>
+    </div>
+    <div data-cal-wrap>
+      <p class="step-title">Trenta minuti con Stefano</p>
+      <div data-cal-slot></div>
+      <a class="link" data-cal-link href={site.cal} target="_blank" rel="noopener">Apri il calendario in una nuova finestra</a>
+    </div>
   </fieldset>
 
   <p class="form-note">Valuto ogni richiesta personalmente. Stefano</p>
@@ -110,7 +130,13 @@ const perChi = [
           });
         } catch { /* il calendario si apre comunque */ }
       }
-      (window as any).dataLayer?.push({ event: 'vcp_lead', form_id: form.id });
+      const perChiVal = form.querySelector<HTMLInputElement>('input[name="chi_richiede_il_servizio"]:checked')?.value ?? '';
+      const ruolo = val('ruolo_in_azienda');
+      const perAzienda = perChiVal !== 'Io, come privato';
+      const ruoloPersonale = ruolo === 'Libero Professionista' || ruolo === 'Collaboratore / Dipendente';
+      // Un dipendente che chiede il percorso per persone della sua organizzazione (es. HR) resta sul percorso aziende.
+      const privato = !perAzienda || (ruoloPersonale && perChiVal !== 'La mia azienda, per uno o più membri del team');
+      (window as any).dataLayer?.push({ event: 'vcp_lead', form_id: form.id, percorso: privato ? 'privato' : 'azienda' });
       const url = new URL(cal!);
       url.searchParams.set('name', val('fullname'));
       url.searchParams.set('email', val('email'));
@@ -118,7 +144,28 @@ const perChi = [
       form.querySelector<HTMLAnchorElement>('[data-cal-link]')!.href = url.href;
       url.searchParams.set('embed', 'true');
       const slot = form.querySelector('[data-cal-slot]')!;
-      slot.innerHTML = `<iframe class="cal-frame" title="Calendario di Stefano Volpe" loading="lazy" src="${url.href}"></iframe>`;
+      const calWrap = form.querySelector<HTMLElement>('[data-cal-wrap]')!;
+      const privatiBox = form.querySelector<HTMLElement>('[data-privati]')!;
+      const showCal = () => {
+        slot.innerHTML = `<iframe class="cal-frame" title="Calendario di Stefano Volpe" loading="lazy" src="${url.href}"></iframe>`;
+        privatiBox.hidden = true;
+        calWrap.hidden = false;
+      };
+      if (privato) {
+        privatiBox.hidden = false;
+        calWrap.hidden = true;
+        form.querySelector('[data-show-cal]')!.addEventListener('click', () => {
+          (window as any).dataLayer?.push({ event: 'vcp_privati_calendario', form_id: form.id });
+          showCal();
+          calWrap.querySelector<HTMLElement>('iframe')?.focus({ preventScroll: true });
+        }, { once: true });
+        form.querySelector('[data-later]')!.addEventListener('click', (ev) => {
+          (ev.currentTarget as HTMLElement).hidden = true;
+          form.querySelector<HTMLElement>('[data-later-msg]')!.hidden = false;
+        }, { once: true });
+      } else {
+        showCal();
+      }
       go(3);
     });
   }
