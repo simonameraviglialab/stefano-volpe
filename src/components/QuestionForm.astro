@@ -1,0 +1,53 @@
+---
+// Modulo "Ho qualche domanda" della Giornata VIP. Invia nome, email e domanda a un form HubSpot dedicato,
+// separato da quello del colloquio, così non parte la sequenza delle 5 email.
+import { site } from '../data/site';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<form class="q-form" id={id} data-portal={site.hubspot.portalId} data-guid={site.hubspot.questionFormGuid} novalidate>
+  <div class="field"><label for={`${id}-n`}>Nome e cognome*</label><input id={`${id}-n`} name="fullname" autocomplete="name" required placeholder=" " /></div>
+  <div class="field"><label for={`${id}-e`}>Email*</label><input id={`${id}-e`} name="email" type="email" autocomplete="email" required placeholder=" " /></div>
+  <div class="field"><label for={`${id}-q`}>La tua domanda*</label><textarea id={`${id}-q`} name="domanda" rows="4" required placeholder="Es. Posso fare la giornata in due mezze giornate?"></textarea></div>
+  <p class="q-err" role="alert" hidden></p>
+  <button type="submit" class="btn">Invia la domanda <span aria-hidden="true">→</span></button>
+  <p class="q-ok" role="status" hidden>Grazie. Stefano legge personalmente ogni domanda e ti risponde via email.</p>
+  <p class="form-note">Usiamo i tuoi dati solo per risponderti. <a href="/privacy-policy/">Privacy</a></p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.q-form').forEach((form) => {
+    const err = form.querySelector<HTMLElement>('.q-err')!;
+    const ok = form.querySelector<HTMLElement>('.q-ok')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('input', () => { err.hidden = true; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+      const email = v('email');
+      if (!v('fullname') || !v('domanda') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = 'Compila nome, un indirizzo email valido e la tua domanda.'; err.hidden = false; return;
+      }
+      const { portal, guid } = form.dataset;
+      if (!guid) { err.textContent = 'Il modulo è in fase di collegamento. Riprova tra poco.'; err.hidden = false; return; }
+      const [firstname, ...rest] = v('fullname').split(' ');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${guid}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fields: [
+              { name: 'firstname', value: firstname }, { name: 'lastname', value: rest.join(' ') },
+              { name: 'email', value: email }, { name: 'message', value: v('domanda') },
+            ],
+            context: { pageUri: location.href, pageName: document.title },
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        [...form.querySelectorAll('.field'), btn].forEach((el) => ((el as HTMLElement).hidden = true));
+        ok.hidden = false;
+      } catch {
+        err.textContent = 'Invio non riuscito. Riprova tra qualche minuto.'; err.hidden = false; btn.disabled = false;
+      }
+    });
+  });
+</script>

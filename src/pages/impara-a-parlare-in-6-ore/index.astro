@@ -4,6 +4,7 @@
 // Nel testo nessuna data di fine dell'offerta: il messaggio è "oggi" (brief del 3 dicembre).
 import Base from '../../layouts/Base.astro';
 import LeadForm from '../../components/LeadForm.astro';
+import QuestionForm from '../../components/QuestionForm.astro';
 import { site } from '../../data/site';
 
 const title = 'Impara a parlare in 6 ore, giornata con Stefano Volpe';
@@ -52,6 +53,7 @@ const faqs = [
 ];
 
 const pageUrl = `${site.url}/impara-a-parlare-in-6-ore/`;
+const bookUrl = `${site.cal}?notes=${encodeURIComponent('Giornata VIP')}`;
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -94,6 +96,10 @@ const schema = [
         <p class="lead">Impara a farti ascoltare. Sei ore individuali con Stefano, online o in presenza, per parlare con più autorevolezza già dalla prossima riunione.</p>
         <p class="day-price"><b>€1.900</b><span>Una giornata, online o in presenza.</span></p>
         <p class="day-note">Prenota oggi e svolgi la tua giornata entro sei mesi.</p>
+        <div class="day-ctas">
+          <a class="btn" href={bookUrl} target="_blank" rel="noopener">Prenota la tua Giornata VIP <span aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="#domande">Ho qualche domanda</a>
+        </div>
       </div>
       <figure class="portrait portrait-quote portrait-scene">
         <img src="/img/metodo-decisione.webp" alt="Un professionista si prepara a prendere la parola in riunione" width="900" height="900" fetchpriority="high" />
@@ -180,6 +186,8 @@ const schema = [
       <div class="split-head stack">
         <p class="eyebrow">Domande frequenti</p>
         <h2 id="domande" class="h2">Prima di scegliere il giorno.</h2>
+        <p class="muted">Non trovi la tua risposta? Scrivila qui sotto e Stefano ti risponde personalmente.</p>
+        <div class="q-wrap"><QuestionForm id="domanda-giornata" /></div>
       </div>
       <div class="faq">
         {faqs.map(([q, a], i) => (
