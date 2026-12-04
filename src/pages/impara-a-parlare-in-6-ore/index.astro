@@ -30,9 +30,9 @@ const day = [
 ];
 
 const price = [
-  ['Prenoti oggi, scegli il giorno entro tre mesi', 'Fissi oggi la tua giornata a €1.900 e la svolgi quando ti serve, entro i tre mesi successivi. La breve chiamata con Stefano serve a scegliere insieme la data.'],
-  ['In presenza · €1.900', 'Sei ore nel luogo che scegli, con le spese di viaggio, vitto ed eventuale alloggio. È la formula consigliata quando è possibile, perché dal vivo il lavoro sul corpo e sulla voce rende di più.'],
-  ['Online · €1.900', 'Sei ore in videochiamata, tre al mattino e tre al pomeriggio, con la pausa pranzo nel mezzo.'],
+  ['€1.900, online o in presenza', 'Scegli la formula che preferisci. Online sono sei ore in videochiamata, tre al mattino e tre al pomeriggio. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Prenoti oggi, la svolgi entro sei mesi', 'Fissi oggi la tua giornata e la usi quando ti serve, entro sei mesi dall\'acquisto. La breve chiamata con Stefano serve a scegliere insieme la data.'],
+  ['Vale anche come primo passo', 'Se dopo la giornata vuoi proseguire con un percorso su misura, i €1.900 vengono scalati dal prezzo del percorso.'],
 ];
 
 const who = [
@@ -43,10 +43,10 @@ const who = [
 ];
 
 const faqs = [
-  ['Basta davvero un giorno?', "In sei ore Stefano ti porta le cose che, in 38 anni, hanno cambiato di più il modo di parlare dei suoi clienti. Esci con strumenti che sai usare da solo. Se poi vuoi andare più a fondo, il lavoro può continuare con un percorso su misura."],
+  ['Basta davvero un giorno?', "In sei ore Stefano ti porta le cose che, in 38 anni, hanno cambiato di più il modo di parlare dei suoi clienti. Esci con strumenti che sai usare da solo. Se poi vuoi andare più a fondo, il lavoro può continuare con un percorso su misura, e i €1.900 della giornata vengono scalati dal suo prezzo."],
   ['È una giornata individuale?', 'Sì. Stefano lavora sempre uno a uno, perché ogni voce è diversa e il lavoro funziona solo su misura.'],
   ['È un corso di public speaking?', 'No. Un corso di public speaking insegna le stesse regole a tutti. Qui si lavora sulla tua voce e sulle situazioni in cui devi farti ascoltare tu.'],
-  ['Online o in presenza, cosa conviene?', 'Il programma e il prezzo sono gli stessi. Se puoi, Stefano consiglia la giornata in presenza, perché dal vivo il lavoro su voce e corpo dà risultati migliori. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Online o in presenza?', 'Come preferisci. Il programma e il prezzo sono gli stessi. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
   ['Come si fissa la data?', 'Compili il modulo e scegli tu un orario per una breve chiamata con Stefano. In quella chiamata vi conoscete e fissate il giorno.'],
   ['Può pagarla la mia azienda?', "Sì. La giornata si fattura a te o alla tua azienda, con la documentazione che serve all'amministrazione."],
 ];
@@ -93,7 +93,7 @@ const schema = [
         <span class="rule" aria-hidden="true"></span>
         <p class="lead">Impara a farti ascoltare. Sei ore individuali con Stefano, online o in presenza, per parlare con più autorevolezza già dalla prossima riunione.</p>
         <p class="day-price"><b>€1.900</b><span>Una giornata, online o in presenza.</span></p>
-        <p class="day-note">Prenota oggi e svolgi la tua giornata entro i prossimi tre mesi.</p>
+        <p class="day-note">Prenota oggi e svolgi la tua giornata entro sei mesi.</p>
       </div>
       <figure class="portrait portrait-quote portrait-scene">
         <img src="/img/metodo-decisione.webp" alt="Un professionista si prepara a prendere la parola in riunione" width="900" height="900" fetchpriority="high" />
@@ -150,8 +150,8 @@ const schema = [
   <section class="sec bg-navy" aria-labelledby="prezzo">
     <div class="wrap stack" style="gap:48px">
       <div class="stack head">
-        <p class="eyebrow">Il prezzo</p>
-        <h2 id="prezzo" class="h2">La tua giornata, prenotata oggi.</h2>
+        <p class="eyebrow">Il tuo investimento</p>
+        <h2 id="prezzo" class="h2">Un investimento su te stesso.</h2>
       </div>
       <ul class="deliverables">
         {price.map(([t, d]) => (
