@@ -13,10 +13,18 @@ export const site = {
 };
 
 export const nav = [
-  // Indirizzi identici a quelli del sito attuale (SEO)
-  { label: 'Il metodo', href: '/vocal-coaching/' },
+  // Indirizzi identici a quelli del sito attuale (SEO). Menu deciso il 4/12/2026.
+  { label: 'Il percorso', href: '/vocal-coaching/' },
   { label: 'Per le aziende', href: '/per-le-aziende/' },
+  { label: 'Impara in 6 ore', href: '/impara-a-parlare-in-6-ore/' },
+  { label: 'Professionisti', href: '/liberi-professionisti/' },
   { label: 'Storie', href: '/testimonianze/' },
   { label: 'Chi sono', href: '/stefano-volpe-bio/' },
+];
+
+// Link solo nel footer (KPI Coaching, Contatti, Approfondimenti)
+export const footerExtra = [
+  { label: 'KPI Coaching', href: '/kpi-coaching/' },
+  { label: 'Contatti', href: '/contatti/' },
   { label: 'Approfondimenti', href: '/approfondimenti/' },
 ];

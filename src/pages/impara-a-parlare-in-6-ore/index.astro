@@ -1,0 +1,189 @@
+---
+// Pagina della giornata "Express Yourself 4 You" (offerta di punta da dicembre 2026).
+// Parola chiave: corso di comunicazione in un giorno. Qui arrivano gli annunci LinkedIn (UTM).
+// Nel testo nessuna data di fine dell'offerta: il messaggio è "oggi" (brief del 3 dicembre).
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { site } from '../../data/site';
+
+const title = 'Impara a parlare in 6 ore, giornata con Stefano Volpe';
+const description = 'Una giornata di 6 ore, online o in presenza, per imparare a usare la voce e farti ascoltare. Prezzo chiaro, €1.900. Con Stefano Volpe, speaker TEDx.';
+
+const tools = [
+  ['La cromatica vocale', 'La tua voce ha più colori di quanti ne usi. Impari a cambiarli per dare a ogni frase il peso che merita.'],
+  ['La gestione delle emozioni', "L'emozione ha una voce. Impari a crearla con consapevolezza, invece di subirla quando la tensione sale."],
+  ['Il ritmo', "Ritmo e cambi di ritmo risvegliano l'attenzione di chi ascolta. Impari a usarli perché ti seguano fino all'ultima parola."],
+  ['Il linguaggio non verbale', 'Quattro punti del corpo sostengono la voce. Impari a usarli perché la tua espressione arrivi piena.'],
+];
+
+const day = [
+  ['Tre ore', 'La mattina', 'Stefano ascolta come parli oggi. Lavorate sui colori della voce e sul modo in cui le emozioni passano quando parli.'],
+  ['Tre ore', 'Il pomeriggio', 'Ritmo, pause e linguaggio non verbale, provati sulle situazioni che affronti davvero. Una presentazione, una riunione, un cliente.'],
+  ['Da quella sera', 'In autonomia', 'Hai quattro strumenti che sai usare da solo. La prossima volta che prendi la parola, parli già in modo diverso.'],
+];
+
+const price = [
+  ['Online · €1.900', 'Sei ore in videochiamata, tre al mattino e tre al pomeriggio, con la pausa pranzo nel mezzo.'],
+  ['In presenza · €1.900', 'Le stesse sei ore, nel luogo che scegli. Si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Un prezzo detto subito', 'Nessun preventivo da aspettare e nessuna sorpresa. La breve chiamata con Stefano serve solo a fissare il giorno.'],
+];
+
+const who = [
+  ['Chi guida un\'azienda', 'CEO, founder e dirigenti che vogliono cominciare da un giorno, prima di un percorso più lungo.', '/'],
+  ['Liberi professionisti', 'Avvocati, consulenti, medici e architetti, per cui il lavoro passa dalla parola.', '/liberi-professionisti/'],
+  ['Chi lavora in azienda', 'Manager e professionisti che presentano, negoziano o guidano un team.', ''],
+  ['Le aziende', 'Per un lavoro continuativo su più persone c\'è un percorso su misura, costruito con l\'azienda.', '/per-le-aziende/'],
+];
+
+const faqs = [
+  ['Basta davvero un giorno?', "In sei ore Stefano ti porta le cose che, in 38 anni, hanno cambiato di più il modo di parlare dei suoi clienti. Esci con strumenti che sai usare da solo. Se poi vuoi andare più a fondo, il lavoro può continuare con un percorso su misura."],
+  ['È una giornata individuale?', 'Sì. Stefano lavora sempre uno a uno, perché ogni voce è diversa e il lavoro funziona solo su misura.'],
+  ['È un corso di public speaking?', 'No. Un corso di public speaking insegna le stesse regole a tutti. Qui si lavora sulla tua voce e sulle situazioni in cui devi farti ascoltare tu.'],
+  ['Online o in presenza, cambia qualcosa?', 'Il lavoro è lo stesso e il prezzo anche. In presenza si aggiungono solo le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Come si fissa la data?', 'Compili il modulo e scegli tu un orario per una breve chiamata con Stefano. In quella chiamata vi conoscete e fissate il giorno.'],
+  ['Può pagarla la mia azienda?', "Sì. La giornata si fattura a te o alla tua azienda, con la documentazione che serve all'amministrazione."],
+];
+
+const pageUrl = `${site.url}/impara-a-parlare-in-6-ore/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Express Yourself 4 You, impara a parlare in 6 ore',
+    serviceType: 'Giornata individuale di vocal coaching e comunicazione',
+    url: pageUrl,
+    description,
+    provider: { '@id': `${site.url}/#servizio` },
+    areaServed: 'IT',
+    offers: { '@type': 'Offer', price: '1900', priceCurrency: 'EUR', url: pageUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Impara a parlare in 6 ore', item: pageUrl },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema} ogImage="/img/og/vocal-coaching.jpg" heroImage="/img/metodo-decisione.webp">
+
+  <nav class="crumbs" aria-label="Percorso">
+    <div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Impara a parlare in 6 ore</span></div>
+  </nav>
+
+  <section class="hero hero-hr bg-paper" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Express Yourself 4 You · Una giornata con Stefano Volpe</p>
+        <h1 id="h1" class="h1">Impara a parlare in 6 ore</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Impara a farti ascoltare. Sei ore con Stefano, online o in presenza, e la sera stessa hai già gli strumenti per usare la tua voce in un altro modo.</p>
+        <p class="day-price"><b>€1.900</b><span>Una giornata, prezzo chiaro.</span></p>
+      </div>
+      <figure class="portrait portrait-quote portrait-scene">
+        <img src="/img/metodo-decisione.webp" alt="Un professionista si prepara a prendere la parola in riunione" width="900" height="900" fetchpriority="high" />
+        <figcaption>
+          <blockquote>“L'emozione ha una voce.”</blockquote>
+          <span>Stefano Volpe</span>
+        </figcaption>
+      </figure>
+      <div class="hero-form" id="inizia">
+        <LeadForm id="form-giornata" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="strumenti">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Quattro strumenti, un giorno</p>
+        <h2 id="strumenti" class="h2">Quello che impari in sei ore.</h2>
+        <p class="muted">Dopo 38 anni di lavoro con chi deve farsi ascoltare, Stefano ha raccolto in una giornata le quattro cose che hanno trasformato di più la comunicazione dei suoi clienti.</p>
+      </div>
+      <ul class="cases">
+        {tools.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-paper" aria-labelledby="giornata">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
+        <p class="eyebrow">Come si svolge</p>
+        <h2 id="giornata" class="h2">Un giorno intenso, una trasformazione che resta.</h2>
+      </div>
+      <ol class="hr-steps">
+        {day.map(([k, t, d], i) => (
+          <li class="hr-step">
+            <span class="hr-num" aria-hidden="true">0{i + 1}</span>
+            <div><span class="hr-kick">{k}</span><h3>{t}</h3><p>{d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec bg-navy" aria-labelledby="prezzo">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
+        <p class="eyebrow">Il prezzo</p>
+        <h2 id="prezzo" class="h2">€1.900, detto subito.</h2>
+      </div>
+      <ul class="deliverables">
+        {price.map(([t, d]) => (
+          <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10.5" fill="none" stroke="currentColor" /><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+            <div><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="perchi">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Per chi è</p>
+        <h2 id="perchi" class="h2">Per chi ha un momento in cui deve farsi ascoltare.</h2>
+        <p class="muted">La riunione, la presentazione o il cliente che contano sono vicini. La giornata serve ad arrivarci con una voce diversa.</p>
+      </div>
+      <ul class="admin">
+        {who.map(([t, d, href]) => <li><h3>{t}</h3><p>{d}{href && <> <a class="link" href={href}>Approfondisci</a></>}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-paper" aria-labelledby="domande">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 id="domande" class="h2">Prima di scegliere il giorno.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary><h3>{q}</h3></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-navy closing" aria-labelledby="chiusura">
+    <div class="wrap">
+      <div class="stack">
+        <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="chiusura" class="h2">Il giorno giusto lo scegli oggi.</h2>
+        <p class="lead">Lasciami il tuo nome e la situazione che vuoi affrontare. Poi scegli tu giorno e ora per sentirci, direttamente dalla mia agenda, e fissiamo la tua giornata.</p>
+      </div>
+      <div class="form-wrap"><LeadForm id="form-giornata-chiusura" /></div>
+    </div>
+  </section>
+
+</Base>

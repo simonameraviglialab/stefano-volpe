@@ -1,12 +1,12 @@
 ---
-import { nav, site } from '../data/site';
+import { nav, footerExtra, site } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <img src="/brand/logo-orizzontale-negativo.svg" alt="Vocal Coaching Project di Stefano Volpe" width="256" height="64" loading="lazy" />
       <nav class="footer-nav" aria-label="Piè di pagina">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        {[...nav, ...footerExtra].map((n) => <a href={n.href}>{n.label}</a>)}
         <a href={site.linkedin} rel="noopener">LinkedIn</a>
       </nav>
     </div>

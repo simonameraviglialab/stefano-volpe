@@ -1,0 +1,126 @@
+---
+// Pagina per i liberi professionisti. Racconta le loro situazioni e porta alla giornata in 6 ore.
+// Parola chiave: corso di comunicazione per professionisti (non sovrapposta alla pagina della giornata).
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { site } from '../../data/site';
+
+const title = 'Corso di comunicazione per liberi professionisti | VCP';
+const description = 'Per avvocati, consulenti e medici che parlano a clienti e in pubblico. Una giornata con Stefano Volpe per farti ascoltare con autorevolezza.';
+
+const cases = [
+  ["L'udienza", "Hai preparato ogni passaggio dell'arringa. In aula conta anche come lo dici, il tono che regge quando arriva l'obiezione."],
+  ['Il cliente che deve fidarsi', 'Una consulenza di un\'ora decide se ti affiderà il prossimo incarico. Il cliente giudica la tua sicurezza dalla voce prima che dai contenuti.'],
+  ['Il paziente preoccupato', "Spieghi una terapia a chi ha paura. La calma con cui parli fa arrivare le parole che servono."],
+  ['Il progetto davanti al committente', 'Le tavole sono pronte e il progetto è valido. Il modo in cui lo racconti decide se il committente ci crede.'],
+];
+
+const faqs = [
+  ['Perché una giornata e non un percorso lungo?', "Perché chi lavora in proprio ha poco tempo e vuole sapere subito cosa spende. In sei ore ricevi quattro strumenti che sai usare da solo, a un prezzo chiaro di €1.900."],
+  ['Lavorerò sulle mie situazioni reali?', "Sì. La giornata è individuale e Stefano la costruisce sui momenti in cui devi farti ascoltare tu, in aula, in studio o davanti a un cliente."],
+  ['Si può fare online?', 'Sì, in videochiamata, tre ore al mattino e tre al pomeriggio. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
+];
+
+const pageUrl = `${site.url}/liberi-professionisti/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Corso di comunicazione per liberi professionisti',
+    serviceType: 'Giornata individuale di vocal coaching e comunicazione',
+    url: pageUrl,
+    description,
+    provider: { '@id': `${site.url}/#servizio` },
+    audience: { '@type': 'Audience', audienceType: 'Liberi professionisti' },
+    areaServed: 'IT',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Liberi professionisti', item: pageUrl },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema} ogImage="/img/og/per-le-aziende.jpg" heroImage="/img/aziende-consiglio.webp">
+
+  <nav class="crumbs" aria-label="Percorso">
+    <div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Liberi professionisti</span></div>
+  </nav>
+
+  <section class="hero hero-hr bg-paper" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Per avvocati, consulenti, medici, architetti</p>
+        <h1 id="h1" class="h1">Voce e comunicazione per liberi professionisti</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Il tuo lavoro passa dalla parola. In una giornata con Stefano impari a farti ascoltare da clienti, giudici, pazienti e committenti.</p>
+      </div>
+      <figure class="portrait portrait-quote portrait-scene">
+        <img src="/img/aziende-consiglio.webp" alt="Una professionista presenta il suo lavoro a un cliente" width="900" height="900" fetchpriority="high" />
+        <figcaption>
+          <blockquote>“Le parole contano. Ma è il modo in cui voce, ritmo e presenza le rendono credibili a determinare quanto un messaggio venga davvero recepito.”</blockquote>
+          <span>Stefano Volpe</span>
+        </figcaption>
+      </figure>
+      <div class="hero-form" id="inizia">
+        <LeadForm id="form-professionisti" ruoloDefault="Libero Professionista" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="quando">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Quando la voce fa la differenza</p>
+        <h2 id="quando" class="h2">La competenza c'è. Deve arrivare a chi ascolta.</h2>
+        <p class="muted">Chi lavora in proprio vende la sua parola ogni giorno. Sono quattro momenti che Stefano ritrova spesso.</p>
+      </div>
+      <ul class="cases">
+        {cases.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hr-band bg-paper" aria-labelledby="giornata">
+    <div class="wrap hr-box">
+      <div class="stack">
+        <p class="eyebrow">Express Yourself 4 You</p>
+        <h2 id="giornata" class="t">Impara a parlare in 6 ore.</h2>
+        <p class="muted">Una giornata individuale, online o in presenza, a €1.900. Quattro strumenti che usi da solo dalla sera stessa.</p>
+      </div>
+      <a class="link" href="/impara-a-parlare-in-6-ore/">Come funziona la giornata</a>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="domande">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Domande frequenti</p>
+        <h2 id="domande" class="h2">Prima di fissare il giorno.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map(([q, a], i) => (
+          <details open={i === 0}>
+            <summary><h3>{q}</h3></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-navy closing" aria-labelledby="chiusura">
+    <div class="wrap">
+      <div class="stack">
+        <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="chiusura" class="h2">Raccontami dove devi farti ascoltare.</h2>
+        <p class="lead">Un'udienza, un cliente, una presentazione. Poi scegli tu giorno e ora per sentirci, direttamente dalla mia agenda.</p>
+      </div>
+      <div class="form-wrap"><LeadForm id="form-professionisti-chiusura" ruoloDefault="Libero Professionista" /></div>
+    </div>
+  </section>
+
+</Base>

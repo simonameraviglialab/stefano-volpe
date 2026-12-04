@@ -561,3 +561,15 @@ p { margin: 0; }
 .roles p { color: var(--ink-muted); }
 .li-band { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; border-top: 3px solid var(--gold-500); padding-top: 40px; }
 .li-band .stack { flex: 1 1 520px; }
+
+/* Giornata in 6 ore (4/12/2026) */
+.day-price { display: flex; gap: 14px; align-items: baseline; margin-top: 8px; }
+.day-price b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; color: var(--gold-700); }
+.day-price span { color: var(--ink-muted); }
+.hr-band + .hr-band { padding-top: 0; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-nav { gap: 18px; }
+  .site-nav a { font-size: 14px; }
+  .site-nav .btn-ghost { display: none; }
+  .header-cta-m { display: inline-flex; }
+}
