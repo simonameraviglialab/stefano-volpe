@@ -23,8 +23,6 @@ export const nav = [
 ];
 
 // Link solo nel footer (KPI Coaching, Contatti, Approfondimenti)
-export const footerExtra = [
-  { label: 'KPI Coaching', href: '/kpi-coaching/' },
-  { label: 'Contatti', href: '/contatti/' },
-  { label: 'Approfondimenti', href: '/approfondimenti/' },
+export const footerExtra: { label: string; href: string }[] = [
+  // Da riattivare quando le pagine sono pronte: /kpi-coaching/, /contatti/, /approfondimenti/
 ];

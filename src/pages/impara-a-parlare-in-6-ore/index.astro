@@ -9,12 +9,19 @@ import { site } from '../../data/site';
 const title = 'Impara a parlare in 6 ore, giornata con Stefano Volpe';
 const description = 'Una giornata di 6 ore, online o in presenza, per imparare a usare la voce e farti ascoltare. Prezzo chiaro, €1.900. Con Stefano Volpe, speaker TEDx.';
 
+const icons = {
+  cromatica: 'M3 24h4l3-10 4 20 4-26 4 30 4-22 4 12 3-6h4',
+  emozioni: 'M24 40s-14-8.5-14-19a7.5 7.5 0 0 1 14-3.7A7.5 7.5 0 0 1 38 21c0 10.5-14 19-14 19z M12 24h7l2-4 3 8 2-4h10',
+  ritmo: 'M8 34v-6 M14 34v-14 M20 34v-20 M26 34v-10 M32 34v-24 M38 34v-8',
+  corpo: 'M24 13a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9z M13 42c0-11 4.5-18 11-18s11 7 11 18 M8 26l8-4 M40 26l-8-4',
+};
 const tools = [
   ['La cromatica vocale', 'La tua voce ha più colori di quanti ne usi. Impari a cambiarli per dare a ogni frase il peso che merita.'],
   ['La gestione delle emozioni', "L'emozione ha una voce. Impari a crearla con consapevolezza, invece di subirla quando la tensione sale."],
   ['Il ritmo', "Ritmo e cambi di ritmo risvegliano l'attenzione di chi ascolta. Impari a usarli perché ti seguano fino all'ultima parola."],
   ['Il linguaggio non verbale', 'Quattro punti del corpo sostengono la voce. Impari a usarli perché la tua espressione arrivi piena.'],
 ];
+const toolIcons = [icons.cromatica, icons.emozioni, icons.ritmo, icons.corpo];
 
 const day = [
   ['Tre ore', 'La mattina', 'Stefano ascolta come parli oggi. Lavorate sui colori della voce e sul modo in cui le emozioni passano quando parli.'],
@@ -23,14 +30,14 @@ const day = [
 ];
 
 const price = [
+  ['Prenoti oggi, scegli il giorno entro tre mesi', 'Fissi oggi la tua giornata a €1.900 e la svolgi quando ti serve, entro i tre mesi successivi. La breve chiamata con Stefano serve a scegliere insieme la data.'],
+  ['In presenza · €1.900', 'Sei ore nel luogo che scegli, con le spese di viaggio, vitto ed eventuale alloggio. È la formula consigliata quando è possibile, perché dal vivo il lavoro sul corpo e sulla voce rende di più.'],
   ['Online · €1.900', 'Sei ore in videochiamata, tre al mattino e tre al pomeriggio, con la pausa pranzo nel mezzo.'],
-  ['In presenza · €1.900', 'Le stesse sei ore, nel luogo che scegli. Si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
-  ['Un prezzo detto subito', 'Nessun preventivo da aspettare e nessuna sorpresa. La breve chiamata con Stefano serve solo a fissare il giorno.'],
 ];
 
 const who = [
   ['Chi guida un\'azienda', 'CEO, founder e dirigenti che vogliono cominciare da un giorno, prima di un percorso più lungo.', '/'],
-  ['Liberi professionisti', 'Avvocati, consulenti, medici e architetti, per cui il lavoro passa dalla parola.', '/liberi-professionisti/'],
+  ['Liberi professionisti', 'Chi lavora con partita IVA e ogni giorno deve convincere clienti e fornitori.', '/liberi-professionisti/'],
   ['Chi lavora in azienda', 'Manager e professionisti che presentano, negoziano o guidano un team.', ''],
   ['Le aziende', 'Per un lavoro continuativo su più persone c\'è un percorso su misura, costruito con l\'azienda.', '/per-le-aziende/'],
 ];
@@ -39,7 +46,7 @@ const faqs = [
   ['Basta davvero un giorno?', "In sei ore Stefano ti porta le cose che, in 38 anni, hanno cambiato di più il modo di parlare dei suoi clienti. Esci con strumenti che sai usare da solo. Se poi vuoi andare più a fondo, il lavoro può continuare con un percorso su misura."],
   ['È una giornata individuale?', 'Sì. Stefano lavora sempre uno a uno, perché ogni voce è diversa e il lavoro funziona solo su misura.'],
   ['È un corso di public speaking?', 'No. Un corso di public speaking insegna le stesse regole a tutti. Qui si lavora sulla tua voce e sulle situazioni in cui devi farti ascoltare tu.'],
-  ['Online o in presenza, cambia qualcosa?', 'Il lavoro è lo stesso e il prezzo anche. In presenza si aggiungono solo le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Online o in presenza, cosa conviene?', 'Il programma e il prezzo sono gli stessi. Se puoi, Stefano consiglia la giornata in presenza, perché dal vivo il lavoro su voce e corpo dà risultati migliori. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
   ['Come si fissa la data?', 'Compili il modulo e scegli tu un orario per una breve chiamata con Stefano. In quella chiamata vi conoscete e fissate il giorno.'],
   ['Può pagarla la mia azienda?', "Sì. La giornata si fattura a te o alla tua azienda, con la documentazione che serve all'amministrazione."],
 ];
@@ -84,8 +91,9 @@ const schema = [
         <p class="eyebrow">Express Yourself 4 You · Una giornata con Stefano Volpe</p>
         <h1 id="h1" class="h1">Impara a parlare in 6 ore</h1>
         <span class="rule" aria-hidden="true"></span>
-        <p class="lead">Impara a farti ascoltare. Sei ore con Stefano, online o in presenza, e la sera stessa hai già gli strumenti per usare la tua voce in un altro modo.</p>
-        <p class="day-price"><b>€1.900</b><span>Una giornata, prezzo chiaro.</span></p>
+        <p class="lead">Impara a farti ascoltare. Sei ore individuali con Stefano, online o in presenza, per parlare con più autorevolezza già dalla prossima riunione.</p>
+        <p class="day-price"><b>€1.900</b><span>Una giornata, online o in presenza.</span></p>
+        <p class="day-note">Prenota oggi e svolgi la tua giornata entro i prossimi tre mesi.</p>
       </div>
       <figure class="portrait portrait-quote portrait-scene">
         <img src="/img/metodo-decisione.webp" alt="Un professionista si prepara a prendere la parola in riunione" width="900" height="900" fetchpriority="high" />
@@ -101,15 +109,24 @@ const schema = [
   </section>
 
   <section class="sec bg-white" aria-labelledby="strumenti">
-    <div class="wrap split">
-      <div class="split-head stack">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
         <p class="eyebrow">Quattro strumenti, un giorno</p>
         <h2 id="strumenti" class="h2">Quello che impari in sei ore.</h2>
-        <p class="muted">Dopo 38 anni di lavoro con chi deve farsi ascoltare, Stefano ha raccolto in una giornata le quattro cose che hanno trasformato di più la comunicazione dei suoi clienti.</p>
+        <p class="muted" style="max-width:760px">Dopo 38 anni di lavoro con chi deve farsi ascoltare, Stefano ha raccolto in una giornata le quattro cose che hanno trasformato di più la comunicazione dei suoi clienti.</p>
       </div>
-      <ul class="cases">
-        {tools.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}
-      </ul>
+      <ol class="tools-grid">
+        {tools.map(([t, d], i) => (
+          <li class="tool">
+            <div class="tool-top">
+              <span class="tool-num" aria-hidden="true">0{i + 1}</span>
+              <svg class="tool-ico" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d={toolIcons[i]} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -134,7 +151,7 @@ const schema = [
     <div class="wrap stack" style="gap:48px">
       <div class="stack head">
         <p class="eyebrow">Il prezzo</p>
-        <h2 id="prezzo" class="h2">€1.900, detto subito.</h2>
+        <h2 id="prezzo" class="h2">La tua giornata, prenotata oggi.</h2>
       </div>
       <ul class="deliverables">
         {price.map(([t, d]) => (

@@ -1,0 +1,89 @@
+---
+// Pagina Storie. Indirizzo identico a quello attuale (/testimonianze/).
+// Parola chiave: testimonianze vocal coaching. Testi presi dalla pagina attuale del sito.
+// I tre con la foto hanno anche un video sul sito attuale: da collegare quando abbiamo i file.
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { site } from '../../data/site';
+
+const title = 'Testimonianze di CEO e dirigenti | Vocal Coaching Project';
+const description = 'CEO, dirigenti e professionisti raccontano cosa è cambiato nella loro comunicazione dopo il lavoro sulla voce con Stefano Volpe.';
+
+const featured = [
+  ['stefano-susani', 'Stefano Susani', 'Amministratore delegato', 'Questo non è un percorso di formazione normale, quello che mi ha insegnato Stefano è rimasto.'],
+  ['milena-baroni', 'Milena Baroni', 'CEO, Mycroclean Italia', 'Stefano mi ha reso una persona più sicura nel parlare in pubblico.'],
+  ['fabio-cutrera', 'Fabio Cutrera', 'CEO, OnBusiness', 'Un lavoro utilissimo per me per essere ancora più consapevole della mia voce e di utilizzarla al meglio.'],
+];
+const others = [
+  ['Roberto Sala', 'Direttore finanziario', "Quando parlo con una persona, ora riesco ad avere meglio l'attenzione e quindi trasmettere meglio informazioni."],
+  ['Giacomo Frassica', 'Co-fondatore, Equistase Italia', 'Ha migliorato il mio modo di pormi davanti alla videocamera e davanti alle persone.'],
+  ['Roberto Noé', 'Imprenditore', 'Stefano si è dedicato completamente a me e alle mie esigenze, e qui ha fatto veramente la differenza.'],
+  ['Niccolò Di Bella', 'Dottore commercialista', 'Allenandomi insieme a Stefano ho capito come poter utilizzare al meglio questo strumento di lavoro che è la voce.'],
+  ['Angelo Sfolcini', 'Servizi finanziari', 'Stefano ha aiutato molto a vincere le mie paure che limitavano soprattutto tante opportunità a livello professionale.'],
+  ['Michelangelo Gatto', 'Mindset coach', 'Non avrei alcun dubbio nel consigliare Stefano a chiunque voglia fare un lavoro sulla voce.'],
+];
+
+const pageUrl = `${site.url}/testimonianze/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Storie', item: pageUrl },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema} heroImage="/img/storie/stefano-susani.webp">
+
+  <nav class="crumbs" aria-label="Percorso">
+    <div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Storie</span></div>
+  </nav>
+
+  <section class="sec bg-paper" aria-labelledby="h1">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
+        <p class="eyebrow">Storie</p>
+        <h1 id="h1" class="h1">Lo raccontano con la loro voce</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">CEO, dirigenti e professionisti che hanno lavorato con Stefano raccontano cosa è cambiato quando prendono la parola.</p>
+      </div>
+      <div class="stories">
+        {featured.map(([slug, n, r, q]) => (
+          <figure class="story" id={slug}>
+            <span class="vid">
+              <img src={`/img/storie/${slug}.webp`} alt={n} width="540" height="675" />
+            </span>
+            <blockquote>“{q}”</blockquote>
+            <figcaption><b>{n}</b>{r}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bg-white" aria-labelledby="altre">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Altre voci</p>
+        <h2 id="altre" class="h2">Quello che resta dopo il lavoro con Stefano.</h2>
+      </div>
+      <ul class="admin">
+        {others.map(([n, r, q]) => <li><p>“{q}”</p><h3 style="font-size:18px;line-height:26px">{n} <span class="muted" style="font-family:inherit;font-size:15px">· {r}</span></h3></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec bg-navy closing" aria-labelledby="chiusura">
+    <div class="wrap">
+      <div class="stack">
+        <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="chiusura" class="h2">La prossima storia può essere la tua.</h2>
+        <p class="lead">Raccontami la situazione che vuoi affrontare. Giorno e ora per sentirci li scegli tu, direttamente dalla mia agenda.</p>
+      </div>
+      <div class="form-wrap"><LeadForm id="form-storie" /></div>
+    </div>
+  </section>
+
+</Base>

@@ -6,19 +6,19 @@ import LeadForm from '../../components/LeadForm.astro';
 import { site } from '../../data/site';
 
 const title = 'Corso di comunicazione per liberi professionisti | VCP';
-const description = 'Per avvocati, consulenti e medici che parlano a clienti e in pubblico. Una giornata con Stefano Volpe per farti ascoltare con autorevolezza.';
+const description = 'Per chi lavora con partita IVA e ogni giorno parla con clienti e fornitori. Una giornata con Stefano Volpe per farti ascoltare con autorevolezza.';
 
 const cases = [
-  ["L'udienza", "Hai preparato ogni passaggio dell'arringa. In aula conta anche come lo dici, il tono che regge quando arriva l'obiezione."],
   ['Il cliente che deve fidarsi', 'Una consulenza di un\'ora decide se ti affiderà il prossimo incarico. Il cliente giudica la tua sicurezza dalla voce prima che dai contenuti.'],
-  ['Il paziente preoccupato', "Spieghi una terapia a chi ha paura. La calma con cui parli fa arrivare le parole che servono."],
-  ['Il progetto davanti al committente', 'Le tavole sono pronte e il progetto è valido. Il modo in cui lo racconti decide se il committente ci crede.'],
+  ['Il prezzo da difendere', 'Il cliente chiede uno sconto. Il tono con cui tieni il tuo prezzo dice quanto vale il tuo lavoro, prima ancora delle cifre.'],
+  ['La trattativa con un fornitore', 'Tempi, condizioni, qualità. Chi parla con calma e chiarezza ottiene accordi migliori e li fa rispettare.'],
+  ['La presentazione a chi non ti conosce', 'Mezz\'ora, in sala o su uno schermo, per spiegare il tuo lavoro. Se la voce non tiene, l\'attenzione cala dopo pochi minuti.'],
 ];
 
 const faqs = [
   ['Perché una giornata e non un percorso lungo?', "Perché chi lavora in proprio ha poco tempo e vuole sapere subito cosa spende. In sei ore ricevi quattro strumenti che sai usare da solo, a un prezzo chiaro di €1.900."],
-  ['Lavorerò sulle mie situazioni reali?', "Sì. La giornata è individuale e Stefano la costruisce sui momenti in cui devi farti ascoltare tu, in aula, in studio o davanti a un cliente."],
-  ['Si può fare online?', 'Sì, in videochiamata, tre ore al mattino e tre al pomeriggio. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
+  ['Lavorerò sulle mie situazioni reali?', "Sì. La giornata è individuale e Stefano la costruisce sui momenti in cui devi farti ascoltare tu, con un cliente, con un fornitore o davanti a un pubblico."],
+  ['Online o in presenza?', 'Entrambe, allo stesso prezzo di €1.900. Se puoi, Stefano consiglia la presenza, perché dal vivo il lavoro su voce e corpo dà risultati migliori. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
 ];
 
 const pageUrl = `${site.url}/liberi-professionisti/`;
@@ -53,10 +53,10 @@ const schema = [
   <section class="hero hero-hr bg-paper" aria-labelledby="h1">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Per avvocati, consulenti, medici, architetti</p>
+        <p class="eyebrow">Per chi lavora con partita IVA</p>
         <h1 id="h1" class="h1">Voce e comunicazione per liberi professionisti</h1>
         <span class="rule" aria-hidden="true"></span>
-        <p class="lead">Il tuo lavoro passa dalla parola. In una giornata con Stefano impari a farti ascoltare da clienti, giudici, pazienti e committenti.</p>
+        <p class="lead">Il tuo lavoro passa dalla parola. In una giornata con Stefano impari a farti ascoltare da clienti, fornitori e da chiunque debba scegliere te.</p>
       </div>
       <figure class="portrait portrait-quote portrait-scene">
         <img src="/img/aziende-consiglio.webp" alt="Una professionista presenta il suo lavoro a un cliente" width="900" height="900" fetchpriority="high" />
@@ -76,7 +76,7 @@ const schema = [
       <div class="split-head stack">
         <p class="eyebrow">Quando la voce fa la differenza</p>
         <h2 id="quando" class="h2">La competenza c'è. Deve arrivare a chi ascolta.</h2>
-        <p class="muted">Chi lavora in proprio vende la sua parola ogni giorno. Sono quattro momenti che Stefano ritrova spesso.</p>
+        <p class="muted">Chi lavora in proprio vende la sua parola ogni giorno. Sono quattro momenti che conosce chiunque abbia una partita IVA.</p>
       </div>
       <ul class="cases">
         {cases.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}
@@ -89,7 +89,7 @@ const schema = [
       <div class="stack">
         <p class="eyebrow">Express Yourself 4 You</p>
         <h2 id="giornata" class="t">Impara a parlare in 6 ore.</h2>
-        <p class="muted">Una giornata individuale, online o in presenza, a €1.900. Quattro strumenti che usi da solo dalla sera stessa.</p>
+        <p class="muted">Una giornata individuale, online o in presenza, a €1.900. Prenoti oggi e la svolgi entro tre mesi.</p>
       </div>
       <a class="link" href="/impara-a-parlare-in-6-ore/">Come funziona la giornata</a>
     </div>
@@ -117,7 +117,7 @@ const schema = [
       <div class="stack">
         <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
         <h2 id="chiusura" class="h2">Raccontami dove devi farti ascoltare.</h2>
-        <p class="lead">Un'udienza, un cliente, una presentazione. Poi scegli tu giorno e ora per sentirci, direttamente dalla mia agenda.</p>
+        <p class="lead">Un cliente, un fornitore, una presentazione. Poi scegli tu giorno e ora per sentirci, direttamente dalla mia agenda.</p>
       </div>
       <div class="form-wrap"><LeadForm id="form-professionisti-chiusura" ruoloDefault="Libero Professionista" /></div>
     </div>
