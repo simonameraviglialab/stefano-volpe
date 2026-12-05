@@ -1,0 +1,57 @@
+---
+// Layout comune degli articoli: titolo, data, testo, chiusura con il form.
+import Base from '../layouts/Base.astro';
+import LeadForm from './LeadForm.astro';
+import { site } from '../data/site';
+import { articoli } from '../data/articoli';
+interface Props { slug: string; faqs?: [string, string][] }
+const { slug, faqs = [] } = Astro.props;
+const a = articoli.find((x) => x.slug === slug)!;
+const url = `${site.url}/${slug}/`;
+const schema: object[] = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: a.titolo, description: a.description, url,
+    author: { '@type': 'Person', name: 'Stefano Volpe', url: `${site.url}/stefano-volpe-bio/` },
+    publisher: { '@id': `${site.url}/#servizio` }, dateModified: '2026-12-05', inLanguage: 'it' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Approfondimenti', item: `${site.url}/approfondimenti/` },
+    { '@type': 'ListItem', position: 3, name: a.titolo, item: url } ] },
+];
+if (faqs.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) });
+const altri = articoli.filter((x) => x.slug !== slug);
+---
+<Base title={a.title} description={a.description} schema={schema} ogImage="/img/og/vocal-coaching.jpg" heroImage="/img/metodo-decisione.webp">
+  <nav class="crumbs" aria-label="Percorso">
+    <div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/approfondimenti/">Approfondimenti</a> <span aria-hidden="true">/</span> <span aria-current="page">{a.titolo}</span></div>
+  </nav>
+  <article class="sec bg-paper">
+    <div class="wrap prose">
+      <p class="eyebrow">Approfondimenti · Stefano Volpe</p>
+      <h1 class="h1">{a.titolo}</h1>
+      <span class="rule" aria-hidden="true"></span>
+      <slot />
+      {faqs.length > 0 && (
+        <section aria-labelledby="faq-art">
+          <h2 id="faq-art">Domande frequenti</h2>
+          <div class="faq">{faqs.map(([q, r]) => <details><summary><h3>{q}</h3></summary><p>{r}</p></details>)}</div>
+        </section>
+      )}
+    </div>
+  </article>
+  <section class="sec bg-white" aria-labelledby="altri">
+    <div class="wrap stack" style="gap:32px">
+      <h2 id="altri" class="h2">Continua a leggere</h2>
+      <ul class="cases">{altri.map((x) => <li class="case"><h3><a href={`/${x.slug}/`}>{x.titolo}</a></h3><p>{x.estratto}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="sec bg-navy closing" aria-labelledby="chiusura">
+    <div class="wrap">
+      <div class="stack">
+        <img class="avatar" src="/img/stefano-volpe.webp" alt="" width="88" height="88" loading="lazy" />
+        <h2 id="chiusura" class="h2">Raccontami la tua situazione.</h2>
+        <p class="lead">Giorno e ora per sentirci li scegli tu, direttamente dalla mia agenda.</p>
+      </div>
+      <div class="form-wrap"><LeadForm id="form-articolo" /></div>
+    </div>
+  </section>
+</Base>

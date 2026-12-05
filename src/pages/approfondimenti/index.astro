@@ -1,0 +1,26 @@
+---
+// Indice degli articoli. Parola chiave: voce e leadership.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+import { articoli } from '../../data/articoli';
+const title = 'Voce e leadership, approfondimenti | Stefano Volpe';
+const description = 'Articoli di Stefano Volpe su voce, comunicazione e leadership, con scene di tutti i giorni in azienda e cosa può fare chi guida.';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Blog', name: 'Approfondimenti', url: `${site.url}/approfondimenti/`, blogPost: articoli.map((a) => ({ '@type': 'BlogPosting', headline: a.titolo, url: `${site.url}/${a.slug}/` })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` }, { '@type': 'ListItem', position: 2, name: 'Approfondimenti', item: `${site.url}/approfondimenti/` } ] },
+];
+---
+<Base title={title} description={description} schema={schema} heroImage="/img/metodo-decisione.webp">
+  <nav class="crumbs" aria-label="Percorso"><div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Approfondimenti</span></div></nav>
+  <section class="sec bg-paper" aria-labelledby="h1">
+    <div class="wrap stack" style="gap:48px">
+      <div class="stack head">
+        <p class="eyebrow">Voce e leadership</p>
+        <h1 id="h1" class="h1">Approfondimenti</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Scene di tutti i giorni in azienda e cosa può fare chi guida perché la sua voce arrivi con il peso che merita.</p>
+      </div>
+      <ul class="cases">{articoli.map((a) => <li class="case"><h2 style="font-size:24px;line-height:32px"><a href={`/${a.slug}/`}>{a.titolo}</a></h2><p>{a.estratto}</p></li>)}</ul>
+    </div>
+  </section>
+</Base>

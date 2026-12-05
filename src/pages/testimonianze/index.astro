@@ -1,7 +1,7 @@
 ---
+const yt: Record<string,string> = { 'stefano-susani': '8VURmIQ6uKs', 'milena-baroni': 'z-RlF6K4j8w', 'fabio-cutrera': 'blS6K09OMhY' };
 // Pagina Storie. Indirizzo identico a quello attuale (/testimonianze/).
 // Parola chiave: testimonianze vocal coaching. Testi presi dalla pagina attuale del sito.
-// I tre con la foto hanno anche un video sul sito attuale: da collegare quando abbiamo i file.
 import Base from '../../layouts/Base.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import { site } from '../../data/site';
@@ -52,9 +52,10 @@ const schema = [
       <div class="stories">
         {featured.map(([slug, n, r, q]) => (
           <figure class="story" id={slug}>
-            <span class="vid">
-              <img src={`/img/storie/${slug}.webp`} alt={n} width="540" height="675" />
-            </span>
+            <button type="button" class="vid" data-yt={yt[slug]} aria-label={`Guarda il video di ${n}`}>
+              <img src={`/img/storie/${slug}.webp`} alt="" width="540" height="675" loading="lazy" />
+              <span class="play" aria-hidden="true">▶</span>
+            </button>
             <blockquote>“{q}”</blockquote>
             <figcaption><b>{n}</b>{r}</figcaption>
           </figure>
@@ -86,4 +87,17 @@ const schema = [
     </div>
   </section>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.story .vid[data-yt]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.title = b.getAttribute('aria-label') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      b.replaceChildren(f); b.style.cursor = 'default';
+      (window as any).dataLayer?.push({ event: 'vcp_video_storia', video: b.dataset.yt });
+    }, { once: true });
+  });
+</script>
 </Base>

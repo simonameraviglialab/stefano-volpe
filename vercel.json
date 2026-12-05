@@ -1,8 +1,95 @@
 {
   "trailingSlash": true,
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
-    { "source": "/(brand|img)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(brand|img)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ],
-  "redirects": []
+  "redirects": [
+    {
+      "source": "/case-history/",
+      "destination": "/testimonianze/",
+      "permanent": true
+    },
+    {
+      "source": "/la-nostra-sede-operativa-studio-solferino-18/",
+      "destination": "/contatti/",
+      "permanent": true
+    },
+    {
+      "source": "/i-corsi-vocal-coaching-project-su-skype-contattaci/",
+      "destination": "/impara-a-parlare-in-6-ore/",
+      "permanent": true
+    },
+    {
+      "source": "/vocal-coaching-project-la-formazione-finanziata-per-le-aziende/",
+      "destination": "/per-le-aziende/",
+      "permanent": true
+    },
+    {
+      "source": "/stefano-volpe-vocal-coach-fondatore-di-vocal-coaching-project-di-stefano-volpe/",
+      "destination": "/stefano-volpe-bio/",
+      "permanent": true
+    },
+    {
+      "source": "/teatro-di-narrazione-la-vita-delle-cose/",
+      "destination": "/stefano-volpe-bio/",
+      "permanent": true
+    },
+    {
+      "source": "/spettacolo-teatrale-lo-stato-di-ebbrezza/",
+      "destination": "/stefano-volpe-bio/",
+      "permanent": true
+    },
+    {
+      "source": "/diventa-produttorefinanziatore-degli-spettacoli-con-la-regia-di-stefano-volpe/",
+      "destination": "/stefano-volpe-bio/",
+      "permanent": true
+    },
+    {
+      "source": "/corso-per-radiotelecronista-sportivo/",
+      "destination": "/vocal-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/seminario-vocal-coaching-per-bambini-affetti-da-disordine-del-linguaggio-e-ipoacustici/",
+      "destination": "/vocal-coaching/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/approfondimenti/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/approfondimenti/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/approfondimenti/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    }
+  ]
 }

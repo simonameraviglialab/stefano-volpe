@@ -1,0 +1,49 @@
+---
+// KPI Coaching. Parola chiave: kpi coaching. Contenuti dal sito attuale, riscritti.
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const title = 'KPI Coaching per leader e manager | Stefano Volpe';
+const description = 'Il passo dopo il vocal coaching. Centratura, presenza fisica e leadership percepita, con obiettivi misurabili. Percorso individuale.';
+const aree = [
+  ['Il corpo nella comunicazione', 'Postura, gesti e spazio. Il corpo dice prima della voce se sei sicuro di quello che stai per dire.'],
+  ['Leadership autentica', "L'autorità che viene dal ruolo si esaurisce in fretta. Quella che viene dalla persona resta, anche quando il ruolo cambia."],
+  ['Comunicazione non verbale e paraverbale', 'Tono, ritmo, sguardo e silenzi. La parte della comunicazione che decide come viene accolto il contenuto.'],
+  ['Dare un senso ai numeri', 'I KPI misurano il lavoro di persone. Saperli raccontare trasforma un obiettivo in una direzione che la squadra vuole seguire.'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'KPI Coaching', serviceType: 'Coaching individuale su presenza e leadership', provider: { '@id': `${site.url}/#servizio` }, url: `${site.url}/kpi-coaching/`, description },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` }, { '@type': 'ListItem', position: 2, name: 'KPI Coaching', item: `${site.url}/kpi-coaching/` } ] },
+];
+---
+<Base title={title} description={description} schema={schema} heroImage="/img/aziende-consiglio.webp">
+  <nav class="crumbs" aria-label="Percorso"><div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">KPI Coaching</span></div></nav>
+  <section class="sec bg-paper" aria-labelledby="h1">
+    <div class="wrap stack head" style="gap:24px">
+      <p class="eyebrow">Percorso complementare al vocal coaching</p>
+      <h1 id="h1" class="h1">KPI Coaching, presenza e leadership</h1>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Il passo successivo al vocal coaching individuale, per chi ha un ruolo di grande responsabilità. Si lavora sulla centratura, sulla presenza fisica e sulla leadership percepita.</p>
+      <blockquote class="prose" style="border-left:3px solid var(--gold-500);padding-left:18px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:32px;color:var(--navy-900)">“I KPI non servono solo a misurare il fango, ma anche a indicare se l'azienda sta puntando alle proprie stelle.”<br /><span style="font-family:inherit;font-size:15px;font-style:normal;color:var(--ink-muted)">Stefano Volpe</span></blockquote>
+    </div>
+  </section>
+  <section class="sec bg-white" aria-labelledby="aree">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Le aree di lavoro</p>
+        <h2 id="aree" class="h2">Un nome provocatorio, un lavoro sulla persona.</h2>
+        <p class="muted">I KPI sono i numeri che misurano le performance di un'azienda. Da soli sono vuoti. Servono persone centrate e consapevoli per trasformarli in qualcosa che la squadra sente proprio.</p>
+      </div>
+      <ul class="cases">{aree.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="hr-band bg-paper" aria-labelledby="prima">
+    <div class="wrap hr-box">
+      <div class="stack">
+        <p class="eyebrow">Prima di cominciare</p>
+        <h2 id="prima" class="t">Si accede dopo il vocal coaching individuale.</h2>
+        <p class="muted">Il KPI Coaching parte da quello che hai costruito sulla voce. Se non hai ancora fatto il percorso, comincia da lì.</p>
+      </div>
+      <a class="link" href="/vocal-coaching/">Il percorso di vocal coaching</a>
+    </div>
+  </section>
+</Base>

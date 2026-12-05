@@ -1,0 +1,66 @@
+---
+// Landing degli annunci di considerazione (noindex). Testi dal sito attuale.
+import Base from '../layouts/Base.astro';
+import LeadForm from './LeadForm.astro';
+interface Props { id: string; h1: string; lead: string; bullets: string[]; formTitle: string; formText: string; cta: string; }
+const { id, h1, lead, bullets, formTitle, formText, cta } = Astro.props;
+const pilastri = [
+  ['Chiarezza', 'Costruisci un messaggio che renda subito comprensibili posta in gioco, logica e direzione.'],
+  ['Autorevolezza', 'Allinea voce, presenza e intenzione perché la forma sostenga davvero la solidità del contenuto.'],
+  ['Influenza', 'Gestisci ritmo, ascolto e reazioni per condurre il confronto senza perdere il centro della proposta.'],
+];
+const passi = [['Scenario', 'Obiettivo, interlocutori e posta in gioco.'], ['Voce e struttura', 'Messaggio, presenza e modalità espositiva.'], ['Applicazione', 'Preparazione mirata al confronto reale.']];
+---
+<Base title={`${h1} | Vocal Coaching Project`} description={lead} noindex heroImage="/img/metodo-decisione.webp">
+  <section class="hero bg-paper" aria-labelledby="h1">
+    <div class="wrap m-hero-grid" style="align-items:start">
+      <div class="hero-copy">
+        <p class="eyebrow">Vocal coaching individuale per figure apicali</p>
+        <h1 id="h1" class="h1">{h1}</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">{lead}</p>
+        <ul class="ads-bullets">{bullets.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <div class="hero-form" id="inizia" style="max-width:none">
+        <p class="eyebrow">Confronto conoscitivo riservato</p>
+        <h2 class="h2" style="font-size:28px;line-height:36px">{formTitle}</h2>
+        <p class="muted" style="margin-bottom:16px">{formText}</p>
+        <LeadForm id={`form-${id}`} />
+      </div>
+    </div>
+  </section>
+  <section class="facts" aria-label="In breve">
+    <div class="wrap"><ul class="cases" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <li class="case"><h3>40+ anni</h3><p>di esperienza sulla voce e sulla comunicazione</p></li>
+      <li class="case"><h3>3.000+</h3><p>aziende incontrate</p></li>
+      <li class="case"><h3>1:1</h3><p>percorso costruito sulla persona</p></li>
+      <li class="case"><h3>TEDx</h3><p>esperienza sul palco</p></li>
+    </ul></div>
+  </section>
+  <section class="sec bg-white" aria-labelledby="punto">
+    <div class="wrap split">
+      <div class="split-head stack">
+        <p class="eyebrow">Il punto non è parlare meglio</p>
+        <h2 id="punto" class="h2">È far arrivare una decisione con il peso che merita.</h2>
+      </div>
+      <ul class="cases">{pilastri.map(([t, d]) => <li class="case"><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="sec bg-paper" aria-labelledby="reale">
+    <div class="wrap stack" style="gap:40px">
+      <div class="stack head">
+        <p class="eyebrow">Dalla teoria al momento reale</p>
+        <h2 id="reale" class="h2">Si lavora sulla tua situazione.</h2>
+        <p class="muted" style="max-width:720px">Il percorso parte dal contesto in cui devi essere efficace. Chi hai davanti, cosa deve cambiare dopo il tuo intervento e quali resistenze potresti incontrare.</p>
+      </div>
+      <ol class="hr-steps">{passi.map(([t, d], i) => <li class="hr-step"><span class="hr-num" aria-hidden="true">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
+      <p><a class="btn" href="#inizia">{cta} <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+  <section class="sec bg-navy" aria-label="Testimonianza">
+    <div class="wrap stack head">
+      <blockquote style="font-family:var(--serif);font-style:italic;font-size:28px;line-height:38px;color:var(--white)">“Questo non è un percorso di formazione normale, quello che mi ha insegnato Stefano è rimasto.”</blockquote>
+      <p class="muted">Stefano Susani, amministratore delegato</p>
+    </div>
+  </section>
+</Base>

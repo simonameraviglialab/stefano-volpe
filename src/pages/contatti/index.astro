@@ -1,0 +1,31 @@
+---
+// Contatti. Parola chiave: Stefano Volpe contatti.
+import Base from '../../layouts/Base.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import { site } from '../../data/site';
+const title = 'Contatti e colloquio conoscitivo | Stefano Volpe';
+const description = 'Richiedi un colloquio conoscitivo di trenta minuti con Stefano Volpe. Studio a Bologna, in Via San Domenico 7.';
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contatti', url: `${site.url}/contatti/`, about: { '@id': `${site.url}/#servizio` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` }, { '@type': 'ListItem', position: 2, name: 'Contatti', item: `${site.url}/contatti/` } ] },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <nav class="crumbs" aria-label="Percorso"><div class="wrap"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contatti</span></div></nav>
+  <section class="hero bg-paper" aria-labelledby="h1">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Contatti</p>
+        <h1 id="h1" class="h1">Parliamone</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Il primo passo è un colloquio conoscitivo di trenta minuti. Mi racconti la tua situazione e valuto se e come posso esserti utile.</p>
+        <ul class="admin" style="margin-top:24px">
+          <li><h3>Studio</h3><p>{site.address}</p></li>
+          <li><h3>LinkedIn</h3><p><a class="link" href={site.linkedin} rel="noopener">Il profilo di Stefano Volpe</a></p></li>
+          <li><h3>Giornata VIP</h3><p>Vuoi partire subito? <a class="link" href="/impara-a-parlare-in-6-ore/">Prenota la tua Giornata VIP</a></p></li>
+        </ul>
+      </div>
+      <div class="hero-form" id="inizia"><LeadForm id="form-contatti" /></div>
+    </div>
+  </section>
+</Base>
