@@ -32,7 +32,7 @@ const day = [
 
 const price = [
   ['€1.900, online o in presenza', 'Scegli la formula che preferisci. Online sono sei ore in videochiamata, tre al mattino e tre al pomeriggio. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
-  ['Prenoti oggi, la svolgi entro sei mesi', 'Fissi oggi la tua giornata e la usi quando ti serve, entro sei mesi dall\'acquisto. La breve chiamata con Stefano serve a scegliere insieme la data.'],
+  ['Prenoti oggi, la svolgi entro sei mesi', 'Scegli oggi il giorno che ti serve, entro i prossimi sei mesi. Stefano conferma la data e ti invia la fattura, da saldare prima della giornata.'],
   ['Vale anche come primo passo', 'Se dopo la giornata vuoi proseguire con un percorso su misura, i €1.900 vengono scalati dal prezzo del percorso.'],
 ];
 
@@ -48,12 +48,12 @@ const faqs = [
   ['È una giornata individuale?', 'Sì. Stefano lavora sempre uno a uno, perché ogni voce è diversa e il lavoro funziona solo su misura.'],
   ['È un corso di public speaking?', 'No. Un corso di public speaking insegna le stesse regole a tutti. Qui si lavora sulla tua voce e sulle situazioni in cui devi farti ascoltare tu.'],
   ['Online o in presenza?', 'Come preferisci. Il programma e il prezzo sono gli stessi. In presenza si aggiungono le spese di viaggio, vitto ed eventuale alloggio.'],
-  ['Come si fissa la data?', 'Compili il modulo e scegli tu un orario per una breve chiamata con Stefano. In quella chiamata vi conoscete e fissate il giorno.'],
+  ['Come si prenota?', 'Clicchi su "Prenota la tua Giornata VIP", scegli il giorno entro i prossimi sei mesi e lasci i dati per la fattura. Stefano conferma la data e ti invia la fattura, da saldare prima della giornata.'],
   ['Può pagarla la mia azienda?', "Sì. La giornata si fattura a te o alla tua azienda, con la documentazione che serve all'amministrazione."],
 ];
 
 const pageUrl = `${site.url}/impara-a-parlare-in-6-ore/`;
-const bookUrl = `${site.cal}?notes=${encodeURIComponent('Giornata VIP')}`;
+const bookUrl = site.calVip;
 const schema = [
   {
     '@context': 'https://schema.org',

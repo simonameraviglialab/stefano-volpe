@@ -5,8 +5,9 @@ export const site = {
   gtm: 'GTM-TW48TQ38',
   // Form HubSpot HOME_MainForm_V2_25112026, con il flusso delle 5 email.
   // Il form della home attuale (HOME_MainForm_20092026) resta intatto per il sito vecchio.
-  hubspot: { portalId: '146880742', formGuid: '0c4ba236-f7b7-496b-8245-95cffe9304ab', questionFormGuid: '' },
-  // questionFormGuid: form HubSpot "Domande Giornata VIP" (solo notifica a Stefano, nessuna sequenza email). Da creare in HubSpot e incollare qui.
+  hubspot: { portalId: '146880742', formGuid: '0c4ba236-f7b7-496b-8245-95cffe9304ab', questionFormGuid: '25f798a1-51e7-4a5c-951d-cb3d05164b39' },
+  // questionFormGuid: form HubSpot Domande_GiornataVIP_05122026 (solo notifica, nessuna sequenza email).
+  calVip: 'https://cal.com/stefano-volpe-vocal/giornata-vip',
   cal: 'https://cal.com/stefano-volpe-vocal/colloquio-conoscitivo-30-min',
   linkedin: 'https://www.linkedin.com/in/stefanovolpe/', // TODO: verificare URL
   address: 'Via San Domenico, 7 · 40124 Bologna',
