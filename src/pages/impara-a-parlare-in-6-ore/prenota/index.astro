@@ -1,0 +1,40 @@
+---
+// Prenotazione della Giornata VIP con il calendario cal.com incorporato.
+// Chi arriva qui ha cliccato "Prenota": pubblico di remarketing "clic su Prenota".
+// A prenotazione inviata si va su /prenota/grazie/: pubblico da escludere e conversione.
+import Base from '../../../layouts/Base.astro';
+import { site } from '../../../data/site';
+const calLink = site.calVip.replace('https://cal.com/', '');
+---
+<Base title="Prenota la tua Giornata VIP | Stefano Volpe" description="Scegli il giorno della tua Giornata VIP con Stefano Volpe e lascia i dati per la fattura." noindex heroImage="/img/giornata-vip.webp">
+  <section class="sec bg-paper" aria-labelledby="h1">
+    <div class="wrap stack" style="gap:24px">
+      <nav class="crumbs-inline"><a href="/impara-a-parlare-in-6-ore/">← Torna alla Giornata VIP</a></nav>
+      <div class="stack head">
+        <p class="eyebrow">Giornata VIP con Stefano Volpe</p>
+        <h1 id="h1" class="h1">Scegli il giorno della tua Giornata VIP</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p class="lead">Scegli una data entro i prossimi sei mesi e lascia i dati per la fattura. Stefano conferma il giorno e ti invia la fattura, da saldare prima della giornata.</p>
+      </div>
+      <div id="cal-vip" class="cal-embed" data-cal-link={calLink}>
+        <p class="muted">Caricamento del calendario… Se non compare, <a href={site.calVip} rel="noopener">aprilo qui</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  (function () {
+    var dl = (window.dataLayer = window.dataLayer || []);
+    dl.push({ event: 'vcp_giornata_vip_prenota_vista' });
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    var el = document.getElementById('cal-vip');
+    el.innerHTML = '';
+    Cal("init", "vip", { origin: "https://cal.com" });
+    Cal.ns.vip("inline", { elementOrSelector: "#cal-vip", calLink: el.dataset.calLink, config: { layout: "month_view" } });
+    Cal.ns.vip("ui", { hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#00014F" } } });
+    Cal.ns.vip("on", { action: "bookingSuccessfulV2", callback: function () {
+      dl.push({ event: 'vcp_giornata_vip_prenotata' });
+      setTimeout(function () { location.href = '/impara-a-parlare-in-6-ore/prenota/grazie/'; }, 2500);
+    } });
+  })();
+</script>

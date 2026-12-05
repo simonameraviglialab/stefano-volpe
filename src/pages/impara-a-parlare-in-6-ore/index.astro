@@ -53,7 +53,7 @@ const faqs = [
 ];
 
 const pageUrl = `${site.url}/impara-a-parlare-in-6-ore/`;
-const bookUrl = site.calVip;
+const bookUrl = '/impara-a-parlare-in-6-ore/prenota/';
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -97,7 +97,7 @@ const schema = [
         <p class="day-price"><b>€1.900</b><span>Una giornata, online o in presenza.</span></p>
         <p class="day-note">Prenota oggi e svolgi la tua giornata entro sei mesi.</p>
         <div class="day-ctas">
-          <a class="btn" href={bookUrl} target="_blank" rel="noopener">Prenota la tua Giornata VIP <span aria-hidden="true">→</span></a>
+          <a class="btn" href={bookUrl} data-track="giornata_vip_click">Prenota la tua Giornata VIP <span aria-hidden="true">→</span></a>
           <a class="btn-ghost" href="#domande">Ho qualche domanda</a>
         </div>
       </div>

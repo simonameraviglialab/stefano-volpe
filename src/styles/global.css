@@ -567,7 +567,7 @@ p { margin: 0; }
 .day-price b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; color: var(--gold-700); }
 .day-price span { color: var(--ink-muted); }
 .hr-band + .hr-band { padding-top: 0; }
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1439px) {
   .site-nav { gap: 18px; }
   .site-nav a { font-size: 14px; }
   .site-nav .btn-ghost { display: none; }
@@ -592,3 +592,6 @@ p { margin: 0; }
 .q-form textarea { width: 100%; }
 .q-err { color: #a32d2d; font-size: 14px; }
 .q-ok { color: var(--navy-900); }
+.cal-embed { width: 100%; min-height: 640px; background: var(--white); border-top: 3px solid var(--gold-500); padding: 8px; overflow: auto; }
+.crumbs-inline a { color: var(--ink-muted); text-decoration: none; font-size: 14px; }
+.site-nav a { white-space: nowrap; }

@@ -1,0 +1,16 @@
+---
+// Pagina dopo la prenotazione della Giornata VIP: conversione ed esclusione dal remarketing.
+import Base from '../../../../layouts/Base.astro';
+---
+<Base title="Richiesta ricevuta | Giornata VIP" description="La tua richiesta per la Giornata VIP con Stefano Volpe è arrivata." noindex heroImage="/img/giornata-vip.webp">
+  <section class="sec bg-paper" aria-labelledby="h1">
+    <div class="wrap stack head" style="gap:24px">
+      <p class="eyebrow">Giornata VIP con Stefano Volpe</p>
+      <h1 id="h1" class="h1">La tua richiesta è arrivata a Stefano</h1>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Riceverai un'email quando Stefano avrà confermato il giorno. Subito dopo ti arriva la fattura, da saldare prima della giornata.</p>
+      <p><a class="link" href="/impara-a-parlare-in-6-ore/">Torna alla Giornata VIP</a></p>
+    </div>
+  </section>
+</Base>
+<script is:inline>(window.dataLayer = window.dataLayer || []).push({ event: 'vcp_giornata_vip_grazie' });</script>
