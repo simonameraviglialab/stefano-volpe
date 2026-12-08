@@ -9,7 +9,7 @@ export const site = {
   // questionFormGuid: form HubSpot Domande_GiornataVIP_05122026 (solo notifica, nessuna sequenza email).
   calVip: 'https://cal.com/stefano-volpe-vocal/giornata-vip',
   cal: 'https://cal.com/stefano-volpe-vocal/colloquio-conoscitivo-30-min',
-  linkedin: 'https://www.linkedin.com/in/stefanovolpe/', // TODO: verificare URL
+  linkedin: 'https://www.linkedin.com/in/stefanovolpevocalcoach/',
   address: 'Via San Domenico, 7 · 40124 Bologna',
   vat: '03482951203',
 };
