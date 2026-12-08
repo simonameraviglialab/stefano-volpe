@@ -42,7 +42,7 @@ const perChi = [
         {perChi.map(([v, l]) => <label><input type="radio" name="chi_richiede_il_servizio" value={v} required checked={v === perChiDefault} /><span>{l}</span></label>)}
       </div>
     </div>
-    <p class="form-err" data-err hidden>Servono nome, un indirizzo email valido e per chi è il percorso.</p>
+    <p class="form-err" data-err hidden>Servono nome e cognome, un indirizzo email valido e per chi è il percorso.</p>
     <button type="button" class="btn" data-next>Continua <span aria-hidden="true">→</span></button>
   </fieldset>
 
@@ -82,7 +82,8 @@ const perChi = [
 
     form.querySelector('[data-next]')!.addEventListener('click', () => {
       const perChi = form.querySelector<HTMLInputElement>('input[name="chi_richiede_il_servizio"]:checked')?.value;
-      const ok = val('fullname').length > 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email')) && !!perChi;
+      // Il cognome è obbligatorio nel form HubSpot V2: senza, HubSpot rifiuta l'invio.
+      const ok = val('fullname').split(/\s+/).filter((w) => w.length > 1).length >= 2 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email')) && !!perChi;
       form.querySelector<HTMLElement>('[data-err]')!.hidden = ok;
       if (ok) go(2);
     });
@@ -96,7 +97,7 @@ const perChi = [
       if (guid) {
         const hutk = document.cookie.match(/hubspotutk=([^;]+)/)?.[1];
         try {
-          await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${guid}`, {
+          const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${guid}`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               fields: [
@@ -108,7 +109,14 @@ const perChi = [
               context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) },
             }),
           });
-        } catch { /* il calendario si apre comunque */ }
+          if (!res.ok) {
+            console.warn('HubSpot ha rifiutato l\'invio', res.status, await res.text());
+            (window as any).dataLayer?.push({ event: 'vcp_form_error', form_id: form.id, status: res.status });
+          }
+        } catch (err) {
+          console.warn('Invio a HubSpot non riuscito', err);
+          (window as any).dataLayer?.push({ event: 'vcp_form_error', form_id: form.id, status: 0 });
+        } /* il calendario si apre comunque */
       }
       (window as any).dataLayer?.push({ event: 'vcp_lead', form_id: form.id });
       const url = new URL(cal!);

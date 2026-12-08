@@ -24,12 +24,13 @@ const { id } = Astro.props;
       e.preventDefault();
       const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
       const email = v('email');
-      if (!v('fullname') || !v('domanda') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = 'Compila nome, un indirizzo email valido e la tua domanda.'; err.hidden = false; return;
+      const dueParole = v('fullname').split(/\s+/).filter((w) => w.length > 1).length >= 2;
+      if (!dueParole || !v('domanda') || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = 'Servono nome e cognome, un indirizzo email valido e la tua domanda.'; err.hidden = false; return;
       }
       const { portal, guid } = form.dataset;
       if (!guid) { err.textContent = 'Il modulo è in fase di collegamento. Riprova tra poco.'; err.hidden = false; return; }
-      const [firstname, ...rest] = v('fullname').split(' ');
+      const [firstname, ...rest] = v('fullname').split(/\s+/);
       btn.disabled = true;
       try {
         const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portal}/${guid}`, {
