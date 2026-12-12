@@ -1,0 +1,58 @@
+[
+ {
+  "from": "/case-history/",
+  "to": "/testimonianze/"
+ },
+ {
+  "from": "/la-nostra-sede-operativa-studio-solferino-18/",
+  "to": "/contatti/"
+ },
+ {
+  "from": "/i-corsi-vocal-coaching-project-su-skype-contattaci/",
+  "to": "/impara-a-parlare-in-6-ore/"
+ },
+ {
+  "from": "/vocal-coaching-project-la-formazione-finanziata-per-le-aziende/",
+  "to": "/per-le-aziende/"
+ },
+ {
+  "from": "/stefano-volpe-vocal-coach-fondatore-di-vocal-coaching-project-di-stefano-volpe/",
+  "to": "/stefano-volpe-bio/"
+ },
+ {
+  "from": "/teatro-di-narrazione-la-vita-delle-cose/",
+  "to": "/stefano-volpe-bio/"
+ },
+ {
+  "from": "/spettacolo-teatrale-lo-stato-di-ebbrezza/",
+  "to": "/stefano-volpe-bio/"
+ },
+ {
+  "from": "/diventa-produttorefinanziatore-degli-spettacoli-con-la-regia-di-stefano-volpe/",
+  "to": "/stefano-volpe-bio/"
+ },
+ {
+  "from": "/corso-per-radiotelecronista-sportivo/",
+  "to": "/vocal-coaching/"
+ },
+ {
+  "from": "/seminario-vocal-coaching-per-bambini-affetti-da-disordine-del-linguaggio-e-ipoacustici/",
+  "to": "/vocal-coaching/"
+ },
+ {
+  "from": "/category/:path*",
+  "to": "/approfondimenti/"
+ },
+ {
+  "from": "/tag/:path*",
+  "to": "/approfondimenti/"
+ },
+ {
+  "from": "/blog/",
+  "to": "/approfondimenti/"
+ },
+ {
+  "from": "/privacy/",
+  "to": "/privacy-policy/"
+ }
+]

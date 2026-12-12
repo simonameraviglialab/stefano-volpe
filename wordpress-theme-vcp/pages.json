@@ -1,0 +1,82 @@
+{
+ "/approfondimenti/": {
+  "key": "approfondimenti",
+  "body_attrs": ""
+ },
+ "/contatti/": {
+  "key": "contatti",
+  "body_attrs": ""
+ },
+ "/cookie-policy/": {
+  "key": "cookie-policy",
+  "body_attrs": ""
+ },
+ "/decisione-strategica/": {
+  "key": "decisione-strategica",
+  "body_attrs": ""
+ },
+ "/grande-decisione/": {
+  "key": "grande-decisione",
+  "body_attrs": ""
+ },
+ "/impara-a-parlare-in-6-ore/": {
+  "key": "impara-a-parlare-in-6-ore",
+  "body_attrs": ""
+ },
+ "/impara-a-parlare-in-6-ore/prenota/grazie/": {
+  "key": "impara-a-parlare-in-6-ore__prenota__grazie",
+  "body_attrs": ""
+ },
+ "/impara-a-parlare-in-6-ore/prenota/": {
+  "key": "impara-a-parlare-in-6-ore__prenota",
+  "body_attrs": ""
+ },
+ "/": {
+  "key": "home",
+  "body_attrs": ""
+ },
+ "/kpi-coaching/": {
+  "key": "kpi-coaching",
+  "body_attrs": ""
+ },
+ "/liberi-professionisti/": {
+  "key": "liberi-professionisti",
+  "body_attrs": ""
+ },
+ "/per-le-aziende/": {
+  "key": "per-le-aziende",
+  "body_attrs": ""
+ },
+ "/perche-unazienda-dovrebbe-acquistare-un-corso-di-vocal-coaching-per-i-propri-dipendenti/": {
+  "key": "perche-unazienda-dovrebbe-acquistare-un-corso-di-vocal-coaching-per-i-propri-dipendenti",
+  "body_attrs": ""
+ },
+ "/peso-alle-idee/": {
+  "key": "peso-alle-idee",
+  "body_attrs": ""
+ },
+ "/privacy-policy/": {
+  "key": "privacy-policy",
+  "body_attrs": ""
+ },
+ "/stefano-volpe-bio/": {
+  "key": "stefano-volpe-bio",
+  "body_attrs": ""
+ },
+ "/testimonianze/": {
+  "key": "testimonianze",
+  "body_attrs": ""
+ },
+ "/vocal-coaching-project-per-le-aziende/": {
+  "key": "vocal-coaching-project-per-le-aziende",
+  "body_attrs": ""
+ },
+ "/vocal-coaching-project/": {
+  "key": "vocal-coaching-project",
+  "body_attrs": ""
+ },
+ "/vocal-coaching/": {
+  "key": "vocal-coaching",
+  "body_attrs": ""
+ }
+}
