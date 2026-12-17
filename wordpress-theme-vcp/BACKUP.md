@@ -11,3 +11,5 @@ Database e media (`wp-content/uploads`) non sono qui: hanno i backup giornalieri
 ## Modifiche fatte dopo il backup
 
 - 12 dic 2026, 18:20: in `pages/impara-a-parlare-in-6-ore.body.html` aggiunta la sezione `#prenota-dopo-perchi` (riga "Non serve sapere già cosa cambiare..." con i bottoni Prenota e Ho qualche domanda) tra "Per chi è" e le domande frequenti. Caricata sul server dal File Manager di Register.
+- 17 dic 2026: versione 1.0.8 caricata da Aspetto › Temi (Sostituisci) e cache svuotata. Nuovi articoli /myskema/ e /public-speaking-per-ceo/, redirect /corsi/, /servizi/, /perche-vocal-coaching/, qualifica di Stefano nella descrizione della Giornata VIP. Il tema di questa cartella è di nuovo identico a quello online.
+- Problema aperto: /myskema/ (con la barra finale) viene rimandato alla home prima di arrivare a WordPress, mentre /myskema senza barra mostra l'articolo. Lo stesso succede a /vocal-coach-per-chi/. Probabile regola nel .htaccess o nel pannello di Register, da controllare.
