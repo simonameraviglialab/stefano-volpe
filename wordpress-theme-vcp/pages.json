@@ -86,5 +86,17 @@
  "/public-speaking-per-ceo/": {
   "key": "public-speaking-per-ceo",
   "body_attrs": ""
+ },
+ "/come-parlare-in-consiglio-di-amministrazione/": {
+  "key": "come-parlare-in-consiglio-di-amministrazione",
+  "body_attrs": ""
+ },
+ "/come-non-essere-interrotti-in-riunione/": {
+  "key": "come-non-essere-interrotti-in-riunione",
+  "body_attrs": ""
+ },
+ "/voce-autorevole/": {
+  "key": "voce-autorevole",
+  "body_attrs": ""
  }
 }
