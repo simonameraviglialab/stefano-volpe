@@ -78,5 +78,13 @@
  "/vocal-coaching/": {
   "key": "vocal-coaching",
   "body_attrs": ""
+ },
+ "/myskema/": {
+  "key": "myskema",
+  "body_attrs": ""
+ },
+ "/public-speaking-per-ceo/": {
+  "key": "public-speaking-per-ceo",
+  "body_attrs": ""
  }
 }

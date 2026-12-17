@@ -40,6 +40,18 @@
   "to": "/vocal-coaching/"
  },
  {
+  "from": "/corsi/",
+  "to": "/impara-a-parlare-in-6-ore/"
+ },
+ {
+  "from": "/servizi/",
+  "to": "/vocal-coaching/"
+ },
+ {
+  "from": "/perche-vocal-coaching/",
+  "to": "/vocal-coaching-project/"
+ },
+ {
   "from": "/category/:path*",
   "to": "/approfondimenti/"
  },
