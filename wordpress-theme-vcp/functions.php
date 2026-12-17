@@ -83,6 +83,41 @@ function vcp_clean_head() {
     add_action('wp_print_footer_scripts', $strip, 1);
 }
 
+/**
+ * Indirizzo unico per ogni pagina: senza www e con la barra finale.
+ * Il tema mostra le pagine prima che WordPress faccia i suoi redirect canonici,
+ * quindi li fa qui, in un solo 301 (niente catene), prima di qualsiasi altra cosa.
+ */
+function vcp_canonical_target() {
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if (!in_array($method, ['GET', 'HEAD'], true)) return null;
+    $uri  = $_SERVER['REQUEST_URI'] ?? '/';
+    $path = parse_url($uri, PHP_URL_PATH) ?: '/';
+    if (preg_match('#^/(wp-admin|wp-json|wp-login\.php|wp-cron\.php|xmlrpc\.php)#', $path)) return null;
+    $query = parse_url($uri, PHP_URL_QUERY);
+
+    $home_host = strtolower((string) parse_url(home_url('/'), PHP_URL_HOST));
+    $host      = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+    $change    = false;
+    if ($home_host && $host === 'www.' . $home_host) $change = true;
+
+    // barra finale per le pagine del sito nuovo (i vecchi indirizzi li porta a destinazione redirects.json)
+    if (substr($path, -1) !== '/' && !preg_match('/\.[a-z0-9]+$/i', $path)) {
+        $with = rawurldecode($path) . '/';
+        if (isset(vcp_json('pages.json')[$with])) { $path .= '/'; $change = true; }
+    }
+    if (!$change) return null;
+    return home_url($path) . ($query !== null && $query !== '' ? '?' . $query : '');
+}
+add_action('parse_request', function () {
+    if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) return;
+    $to = vcp_canonical_target();
+    if ($to) {
+        wp_redirect($to, 301, 'VCP');
+        exit;
+    }
+}, -10);
+
 // Le pagine del sito nuovo non devono essere risolte da WordPress (bozze o vecchi articoli con lo stesso slug
 // provocherebbero redirect o 404): per WordPress diventano una richiesta valida della pagina iniziale.
 add_filter('request', function ($qv) {
