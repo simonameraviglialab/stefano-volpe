@@ -1,0 +1,68 @@
+# BEGIN WePanel
+RewriteEngine On
+
+# --- SPOSTATO IN CIMA: Redirect immediato da .com a .net ---
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.com$
+RewriteRule ^/?$ "https\:\/\/vocalcoachingproject\.net\/" [R=301,L]
+
+# --- SPOSTATO IN CIMA: Redirect immediato da .it a .net ---
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.it$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.it$
+RewriteRule ^/?$ "https\:\/\/vocalcoachingproject\.net\/" [R=301,L]
+
+# --- Altre regole specifiche per .net ---
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^corso-il-potere-della-voce\/$ "https\:\/\/vocalcoachingproject\.net" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^stefano-volpe-vocal-coach-fondatore-di-vocal-coaching-project-di-stefano-volpe\/$ "https\:\/\/vocalcoachingproject\.net\/stefano-volpe-bio\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^wp-content\/uploads\/2016\/06\/CV-STEFANO-VOLPE-2-1\.pdf$ "https\:\/\/vocalcoachingproject\.net\/stefano-volpe-bio\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^la-nostra-sede-operativa-studio-solferino-18\/?$ "https\:\/\/vocalcoachingproject\.net\/contatti\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^bio\/$ "https\:\/\/vocalcoachingproject\.net\/stefano-volpe-bio\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^category\/vocal-coaching\/$ "https\:\/\/vocalcoachingproject\.net\/vocal-coaching\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^vocal-coach-per-chi\/?$ "https\:\/\/vocalcoachingproject\.net\/vocal-coaching\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^case-history\/$ "https\:\/\/vocalcoachingproject\.net\/testimonianze\/" [R=301,L]
+RewriteCond %{HTTP_HOST} ^vocalcoachingproject\.net$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.vocalcoachingproject\.net$
+RewriteRule ^rimborso-totale-dello-stato\/?$ "https\:\/\/vocalcoachingproject\.net\/per-le-aziende\/" [R=301,L]
+# END WePanel
+
+
+# BEGIN LSCACHE
+# END LSCACHE
+# BEGIN NON_LSCACHE
+# END NON_LSCACHE
+
+
+
+# BEGIN WordPress
+# Le direttive (linee) tra "BEGIN WordPress" e "END WordPress" sono
+# generate dinamicamente, e dovrebbero essere modificate solo tramite i filtri di WordPress.
+# Ogni modifica alle direttive tra questi marcatori verrà sovrascritta.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress
+
+
